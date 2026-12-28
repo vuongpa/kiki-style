@@ -1,0 +1,9 @@
+[package]
+name = "kiki-ui"
+version = "0.1.0"
+edition = "2024"
+description = "KiKi GPUI widgets built on the kiki-style tokens"
+
+[dependencies]
+gpui = "=0.3.0"
+kiki-style = { path = ".." }

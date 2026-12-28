@@ -1,3 +1,7 @@
+[workspace]
+members = ["ui"]
+resolver = "3"
+
 [package]
 name = "kiki-style"
 version = "0.1.0"
