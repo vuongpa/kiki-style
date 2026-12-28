@@ -1,0 +1,7 @@
+[package]
+name = "kiki-style"
+version = "0.1.0"
+edition = "2024"
+description = "KiKi modern design system: color math, canonical tokens, and interaction-state rules shared across apps"
+
+[dependencies]
