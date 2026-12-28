@@ -68,7 +68,7 @@ pub fn icon(name: &str, size: f32, tint: Hsla) -> Svg {
     svg_icon(format!("{}{name}", icon_prefix()), size, tint)
 }
 
-pub fn spinner(size: f32, tint: Color) -> AnyElement {
+pub fn spinner(size: f32, tint: Hsla) -> AnyElement {
     let turn = TimedTransformation::rotation(SPIN_PERIOD, Transformation::default())
         .with_max_fps(SPIN_FPS);
     div()
@@ -77,13 +77,13 @@ pub fn spinner(size: f32, tint: Color) -> AnyElement {
         .mx(px(1.))
         .size(px(size))
         .child(
-            icon("ring", size, hsl(tint).opacity(0.3))
+            icon("ring", size, tint.opacity(0.3))
                 .absolute()
                 .top_0()
                 .left_0(),
         )
         .child(
-            icon("arc", size, hsl(tint))
+            icon("arc", size, tint)
                 .absolute()
                 .top_0()
                 .left_0()
