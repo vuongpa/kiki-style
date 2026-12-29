@@ -119,7 +119,29 @@ let hover = rules::accent_hover(LIGHT.accent);
 let press = rules::accent_press(LIGHT.accent);
 ```
 
-Apps keep their own widget layer; the package owns tokens and rules, not components.
+## Crates
+
+| Crate | Contents |
+|---|---|
+| `kiki-style` | Color math, tokens and state rules. No dependencies. |
+| `kiki-ui` | GPUI widgets built on the tokens: buttons, icon buttons, toggles, pills, checkboxes, radios, input boxes, cards, links, spinner, shortcut labels, and the `Fit` element. |
+
+`kiki-ui` reads its colors from one `Style` value. Map your theme to it once at startup:
+
+```rust
+kiki_ui::set_style(my_style);
+```
+
+To use the crates from another project, add them as git dependencies:
+
+```toml
+kiki-style = { git = "https://github.com/vuongpa/kiki-style" }
+kiki-ui = { git = "https://github.com/vuongpa/kiki-style" }
+```
+
+## License
+
+Apache 2.0. See [LICENSE](LICENSE).
 
 ## Verification
 

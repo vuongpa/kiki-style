@@ -6,6 +6,8 @@ resolver = "3"
 name = "kiki-style"
 version = "0.1.0"
 edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/vuongpa/kiki-style"
 description = "KiKi modern design system: color math, canonical tokens, and interaction-state rules shared across apps"
 
 [dependencies]

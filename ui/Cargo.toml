@@ -2,6 +2,8 @@
 name = "kiki-ui"
 version = "0.1.0"
 edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/vuongpa/kiki-style"
 description = "KiKi GPUI widgets built on the kiki-style tokens"
 
 [dependencies]
