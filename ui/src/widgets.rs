@@ -24,9 +24,9 @@ use gpui::svg;
 use kiki_style::Color;
 use kiki_style::rules;
 
+use crate::sizes::Sizes;
 use crate::tokens::hsl;
 use crate::tokens::style;
-use crate::sizes::Sizes;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum ButtonKind {
@@ -132,11 +132,7 @@ pub fn button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> State
             .border_1()
             .border_color(hsl(style().boxline))
             .text_color(hsl(style().ink))
-            .hover(|el| {
-                el
-                    .bg(hsl(style().hover))
-                    .border_color(hsl(style().line))
-            })
+            .hover(|el| el.bg(hsl(style().hover)).border_color(hsl(style().line)))
             .active(|el| el.bg(hsl(style().selected))),
         ButtonKind::Danger => base
             .bg(hsl(style().del_soft))
@@ -146,11 +142,7 @@ pub fn button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> State
     }
 }
 
-pub fn icon_button(
-    id: impl Into<ElementId>,
-    kind: ButtonKind,
-    sizes: Sizes,
-) -> Stateful<Div> {
+pub fn icon_button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> Stateful<Div> {
     let base = div()
         .id(id)
         .flex()
@@ -168,11 +160,7 @@ pub fn icon_button(
             .active(|el| el.bg(primary_press())),
         ButtonKind::Secondary => base
             .text_color(hsl(style().body))
-            .hover(|el| {
-                el
-                    .bg(hsl(style().hover))
-                    .text_color(hsl(style().ink))
-            })
+            .hover(|el| el.bg(hsl(style().hover)).text_color(hsl(style().ink)))
             .active(|el| el.bg(hsl(style().selected))),
         ButtonKind::Danger => base
             .bg(hsl(style().del_soft))
@@ -210,11 +198,7 @@ pub fn pill(
         .text_color(hsl(style().body))
         .text_size(sizes.small)
         .cursor_pointer()
-        .hover(|el| {
-            el
-                .bg(hsl(style().hover))
-                .text_color(hsl(style().ink))
-        })
+        .hover(|el| el.bg(hsl(style().hover)).text_color(hsl(style().ink)))
         .active(|el| el.bg(hsl(style().selected)))
         .child(label)
 }
@@ -249,11 +233,7 @@ pub fn link(
         .text_color(hsl(style().accent))
         .text_size(sizes.small)
         .cursor_pointer()
-        .hover(|el| {
-            el
-                .underline()
-                .text_color(hsl(style().accent_hover))
-        })
+        .hover(|el| el.underline().text_color(hsl(style().accent_hover)))
         .child(label.into())
 }
 
@@ -296,7 +276,11 @@ pub fn checkbox(checked: bool) -> Div {
         } else {
             current.check
         }))
-        .bg(hsl(if checked { current.accent } else { current.surface }))
+        .bg(hsl(if checked {
+            current.accent
+        } else {
+            current.surface
+        }))
         .when(checked, |this| {
             this.child(icon("check", 11., hsl(current.on_accent)))
         })
@@ -319,12 +303,7 @@ pub fn radio(checked: bool) -> Div {
         }))
         .bg(hsl(current.surface))
         .when(checked, |this| {
-            this.child(
-                div()
-                    .size(px(8.))
-                    .rounded_full()
-                    .bg(hsl(current.accent)),
-            )
+            this.child(div().size(px(8.)).rounded_full().bg(hsl(current.accent)))
         })
 }
 
@@ -341,19 +320,11 @@ pub fn input_box(sizes: Sizes) -> Div {
 }
 
 pub fn field_box(sizes: Sizes) -> Div {
-    input_box(sizes)
-        .flex_col()
-        .justify_center()
-        .items_stretch()
+    input_box(sizes).flex_col().justify_center().items_stretch()
 }
 
 pub fn input_slot(height: f32) -> Div {
-    div()
-        .flex()
-        .flex_col()
-        .flex_1()
-        .min_w_0()
-        .h(px(height))
+    div().flex().flex_col().flex_1().min_w_0().h(px(height))
 }
 
 pub fn ellipsis() -> Div {
