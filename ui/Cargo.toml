@@ -8,4 +8,5 @@ description = "KiKi GPUI widgets built on the kiki-style tokens"
 
 [dependencies]
 gpui = "=0.3.0"
+gpui-base = "1.1"
 kiki-style = { path = ".." }
