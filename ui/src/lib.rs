@@ -1,17 +1,23 @@
+mod button;
+mod choice;
+mod display;
+mod feedback;
 mod fit;
+mod icon;
+mod input;
 mod shortcut;
 mod sizes;
 mod tokens;
-mod widgets;
 
 pub use kiki_style::rules;
 
+pub use button::{ButtonKind, button, disabled, icon_button, link, pill, toggle_on, tool};
+pub use choice::{checkbox, radio};
+pub use display::{card, dot, ellipsis, section_label};
+pub use feedback::spinner;
 pub use fit::Fit;
+pub use icon::{icon, icon_prefix, set_icon_prefix, svg_icon};
+pub use input::{field_box, input_box, input_slot};
 pub use shortcut::{action_shortcut, primary_shortcut, shortcut_text};
 pub use sizes::{CODE_TEXT, CONTENT_TEXT, Sizes, UI_TEXT};
 pub use tokens::{Style, hsl, set_style, style};
-pub use widgets::{
-    ButtonKind, button, card, checkbox, disabled, dot, ellipsis, field_box, icon, icon_button,
-    icon_prefix, input_box, input_slot, link, pill, radio, section_label, set_icon_prefix, spinner,
-    svg_icon, toggle_on, tool,
-};
