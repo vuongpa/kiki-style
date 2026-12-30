@@ -1,5 +1,5 @@
 [workspace]
-members = ["ui"]
+members = ["ui", "gallery"]
 resolver = "3"
 
 [package]
@@ -11,3 +11,10 @@ repository = "https://github.com/vuongpa/kiki-style"
 description = "KiKi modern design system: color math, canonical tokens, and interaction-state rules shared across apps"
 
 [dependencies]
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
