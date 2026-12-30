@@ -20,4 +20,4 @@ pub use icon::{icon, icon_prefix, set_icon_prefix, svg_icon};
 pub use input::{field_box, input_box, input_slot};
 pub use shortcut::{action_shortcut, primary_shortcut, shortcut_text};
 pub use sizes::{CODE_TEXT, CONTENT_TEXT, Sizes, UI_TEXT};
-pub use tokens::{Style, hsl, set_style, style};
+pub use tokens::{Style, Tone, Tones, hsl, set_style, set_theme, set_tones, style, tones};

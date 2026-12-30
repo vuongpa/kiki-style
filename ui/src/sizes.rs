@@ -46,3 +46,9 @@ impl Sizes {
         }
     }
 }
+
+impl Default for Sizes {
+    fn default() -> Self {
+        Self::new(UI_TEXT, CONTENT_TEXT, CODE_TEXT, false, None)
+    }
+}
