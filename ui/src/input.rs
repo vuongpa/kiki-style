@@ -27,7 +27,7 @@ pub fn input_box(sizes: Sizes) -> Div {
         .flex()
         .items_center()
         .h(sizes.control)
-        .px(px(11.))
+        .px(px(10.))
         .rounded(px(rules::radius::INPUT))
         .border_1()
         .border_color(hsl(style().boxline))
@@ -77,7 +77,7 @@ pub fn text_input(
         .h(sizes.control)
         .w_full()
         .min_w_0()
-        .px(px(11.))
+        .px(px(10.))
         .rounded(px(rules::radius::INPUT))
         .border_1()
         .border_color(hsl(if focused {
@@ -104,7 +104,7 @@ pub fn text_input(
                     ButtonKind::Secondary,
                     sizes,
                 )
-                .size(px(22.))
+                .size(px(20.))
                 .mr(px(-4.))
                 .child(icon("close", 14., hsl(current.mute)))
                 .on_click(move |_, window, cx| {

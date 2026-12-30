@@ -1,6 +1,5 @@
 use gpui::Div;
 use gpui::ElementId;
-use gpui::FontWeight;
 use gpui::Hsla;
 use gpui::InteractiveElement;
 use gpui::ParentElement;
@@ -49,10 +48,9 @@ pub fn button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> State
         .justify_center()
         .gap(px(rules::spacing::MD))
         .h(sizes.control)
-        .px(px(14.))
+        .px(px(13.))
         .rounded(px(rules::radius::BUTTON))
         .text_size(sizes.text)
-        .font_weight(FontWeight::SEMIBOLD)
         .whitespace_nowrap()
         .cursor_pointer();
     match kind {
@@ -159,8 +157,8 @@ pub fn tool(id: impl Into<ElementId>) -> Stateful<Div> {
         .flex_none()
         .items_center()
         .justify_center()
-        .w(px(30.))
-        .h(px(28.))
+        .w(px(27.))
+        .h(px(25.))
         .rounded(px(rules::radius::INPUT))
         .cursor_pointer()
         .hover(|el| el.bg(hsl(style().hover)))

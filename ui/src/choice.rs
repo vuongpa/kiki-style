@@ -61,7 +61,7 @@ pub fn radio(checked: bool) -> Div {
         }))
         .bg(hsl(current.surface))
         .when(checked, |this| {
-            this.child(div().size(px(10.)).rounded_full().bg(hsl(current.accent)))
+            this.child(div().size(px(9.)).rounded_full().bg(hsl(current.accent)))
         })
 }
 
@@ -112,8 +112,8 @@ pub fn switch(id: impl Into<ElementId>, on: bool) -> Stateful<Div> {
         .flex()
         .flex_none()
         .items_center()
-        .w(px(42.))
-        .h(px(23.))
+        .w(px(38.))
+        .h(px(21.))
         .px(px(3.))
         .rounded_full()
         .bg(hsl(rest))
@@ -121,5 +121,5 @@ pub fn switch(id: impl Into<ElementId>, on: bool) -> Stateful<Div> {
         .hover(move |el| el.bg(hsl(hover)))
         .active(move |el| el.bg(hsl(press)))
         .when(on, |el| el.justify_end())
-        .child(div().size(px(17.)).rounded_full().bg(hsl(thumb)))
+        .child(div().size(px(15.)).rounded_full().bg(hsl(thumb)))
 }

@@ -3,7 +3,6 @@ use std::time::Duration;
 use gpui::AnyElement;
 use gpui::Div;
 use gpui::ElementId;
-use gpui::FontWeight;
 use gpui::Hsla;
 use gpui::InteractiveElement;
 use gpui::IntoElement;
@@ -146,7 +145,6 @@ pub fn toast_action(
         .rounded(px(rules::radius::CHECKBOX))
         .text_size(sizes.text)
         .text_color(tint)
-        .font_weight(FontWeight::SEMIBOLD)
         .cursor_pointer()
         .hover(move |el| el.bg(tint.opacity(0.16)))
         .active(move |el| el.bg(tint.opacity(0.28)))

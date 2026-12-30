@@ -3,7 +3,6 @@ use std::rc::Rc;
 use gpui::App;
 use gpui::Div;
 use gpui::ElementId;
-use gpui::FontWeight;
 use gpui::InteractiveElement;
 use gpui::ParentElement;
 use gpui::SharedString;
@@ -49,10 +48,7 @@ pub fn segmented<T: Into<SharedString>>(
                 el.border_l_1().border_color(hsl(current.boxline))
             })
             .cursor_pointer()
-            .when(on, |el| {
-                el.bg(hsl(current.selected))
-                    .font_weight(FontWeight::SEMIBOLD)
-            })
+            .when(on, |el| el.bg(hsl(current.selected)))
             .when(!on, |el| {
                 el.hover(|el| el.bg(hsl(style().hover)))
                     .active(|el| el.bg(hsl(style().selected)))
@@ -93,7 +89,7 @@ pub fn tabs<T: Into<SharedString>>(
             .flex()
             .items_center()
             .h_full()
-            .px(px(16.))
+            .px(px(14.))
             .border_b(px(size::TAB_BAR))
             .border_color(if on {
                 hsl(current.accent)
@@ -101,10 +97,7 @@ pub fn tabs<T: Into<SharedString>>(
                 transparent_black()
             })
             .cursor_pointer()
-            .when(on, |el| {
-                el.text_color(hsl(current.ink))
-                    .font_weight(FontWeight::SEMIBOLD)
-            })
+            .when(on, |el| el.text_color(hsl(current.ink)))
             .when(!on, |el| {
                 el.hover(|el| el.bg(hsl(style().hover)).text_color(hsl(style().ink)))
                     .active(|el| el.bg(hsl(style().selected)))

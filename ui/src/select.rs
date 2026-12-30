@@ -92,7 +92,7 @@ pub fn select<T: Into<SharedString>>(
         .gap(px(rules::spacing::MD))
         .h(sizes.control)
         .min_w(px(190.))
-        .pl(px(11.))
+        .pl(px(10.))
         .pr(px(rules::spacing::LG))
         .rounded(px(rules::radius::INPUT))
         .border_1()

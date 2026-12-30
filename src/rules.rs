@@ -27,10 +27,10 @@ pub mod text {
 }
 
 pub mod size {
-    pub const CONTROL: f32 = 34.0;
-    pub const CONTROL_COMPACT: f32 = 28.0;
-    pub const ICON: f32 = 18.0;
-    pub const CHECK: f32 = 20.0;
+    pub const CONTROL: f32 = 31.0;
+    pub const CONTROL_COMPACT: f32 = 25.0;
+    pub const ICON: f32 = 16.0;
+    pub const CHECK: f32 = 18.0;
     pub const CHECK_BORDER: f32 = 1.5;
     pub const TAB_BAR: f32 = 3.0;
 }

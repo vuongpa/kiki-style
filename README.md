@@ -85,9 +85,9 @@ states. Disabled is uniform: `opacity(0.45)`, no hover.
 | Primary button | `accent` bg, `on_accent` text | `accent_hover` | `rules::accent_press` | — |
 | Secondary button | `surface` bg + 1px `boxline` border, `ink` text | `hover` bg + `line` border | `selected` bg | — |
 | Danger button | `del_soft` bg, `danger` text | `rules::danger_hover` | `rules::danger_press` | — |
-| Ghost / icon button | `body` icon | `hover` bg + `ink` icon | `selected` bg | `selected` bg + `accent` icon, semibold |
-| Pill / toggle | `soft` bg, `body` text | `hover` bg + `ink` text | `selected` bg | `selected` bg + `accent` text, semibold |
-| Sidebar row / tab | transparent, `ink` text | `hover` bg | — | `selected` bg + `ink` semibold + 2px `accent` left bar |
+| Ghost / icon button | `body` icon | `hover` bg + `ink` icon | `selected` bg | `selected` bg + `accent` icon |
+| Pill / toggle | `soft` bg, `body` text | `hover` bg + `ink` text | `selected` bg | `selected` bg + `accent` text |
+| Sidebar row / tab | transparent, `ink` text | `hover` bg | — | `selected` bg + `ink` text + 2px `accent` left bar |
 | Checkbox / radio | `boxline` border 1.5px | — | — | `accent` bg + `on_accent` glyph |
 | Input | `boxline` border 1px | — | — | focus: `accent` border 1.5px |
 
