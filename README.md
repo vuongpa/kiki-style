@@ -5,7 +5,10 @@ floating elements, and a full interaction-state set for every clickable element.
 packages the color math, the canonical tokens, and the state rules so every app shares one
 look without copying theme files around.
 
-Zero dependencies. Pure Rust. `cargo test` verifies contrast.
+`kiki-style` has zero dependencies and is pure Rust; `cargo test` verifies contrast.
+`kiki-ui` turns the tokens into GPUI components.
+
+Live components and docs: <https://vuongpa.github.io/kiki-style/>
 
 ## Layers
 
@@ -124,13 +127,8 @@ let press = rules::accent_press(LIGHT.accent);
 | Crate | Contents |
 |---|---|
 | `kiki-style` | Color math, tokens and state rules. No dependencies. |
-| `kiki-ui` | GPUI widgets built on the tokens: buttons, icon buttons, toggles, pills, checkboxes, radios, input boxes, cards, links, spinner, shortcut labels, and the `Fit` element. |
-
-`kiki-ui` reads its colors from one `Style` value. Map your theme to it once at startup:
-
-```rust
-kiki_ui::set_style(my_style);
-```
+| `kiki-ui` | GPUI components built on the tokens. |
+| `gallery` | The demos shown on the site, compiled to WebAssembly. Not published. |
 
 To use the crates from another project, add them as git dependencies:
 
@@ -138,6 +136,54 @@ To use the crates from another project, add them as git dependencies:
 kiki-style = { git = "https://github.com/vuongpa/kiki-style" }
 kiki-ui = { git = "https://github.com/vuongpa/kiki-style" }
 ```
+
+## Components
+
+| Group | Components |
+|---|---|
+| General | button, icon button, tool, pill, link, icon, section label, ellipsis, `Fit` |
+| Layout | card, divider |
+| Navigation | tabs, segmented, menu |
+| Data entry | checkbox, radio, switch, text input, input box, select |
+| Data display | tag, badge, dot, kbd, tooltip, empty |
+| Feedback | alert, progress, spinner, toast, dialog |
+
+Components are plain functions returning GPUI elements that you chain on:
+
+```rust
+kiki_ui::init(cx);
+kiki_ui::set_theme(&kiki_style::LIGHT);
+
+button("save", ButtonKind::Primary, Sizes::default())
+    .child("Save")
+    .on_click(cx.listener(|this, _, _, cx| this.save(cx)));
+```
+
+Colors come from two global values, `Style` and `Tones`. `set_theme` fills both from a
+`Palette`; an app with its own theme can call `set_style` and `set_tones` instead.
+Icons are served by `kiki_ui::Assets`; an app with its own `AssetSource` can delegate to it.
+
+On the web GPUI has no system fonts and resolves the default UI font to IBM Plex Sans. A web
+host has to load that family with `add_fonts`, or text drawn outside its root view, such as a
+tooltip, cannot find a font.
+
+## Site
+
+The site in `site/` documents every component with live demos. Each demo is one file under
+`gallery/demos/<component>/<name>.rs`, shown on the page exactly as compiled, and listed in
+`site/pages.json`. The build fails when the two disagree.
+
+To run it locally you need a nightly toolchain with the `wasm32-unknown-unknown` target and
+`wasm-bindgen-cli` 0.2.131:
+
+```sh
+rustup toolchain install nightly --target wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.131 --locked
+python3 -I site/build.py
+python3 -I -m http.server 8000 --bind 127.0.0.1 --directory site/dist
+```
+
+Set `KIKI_WASM_TOOLCHAIN` to use a specific nightly. CI builds with `nightly-2026-12-24`.
 
 ## License
 
