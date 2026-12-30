@@ -113,7 +113,6 @@ def main():
     licenses.mkdir()
     for path in ASSETS.iterdir():
         shutil.copy(path, (fonts if path.suffix == ".ttf" else licenses) / path.name)
-    shutil.copy(ROOT / "ui" / "assets" / "LICENSE-LUCIDE", licenses / "LICENSE-LUCIDE")
     (DIST / ".nojekyll").touch()
     wasm = (DIST / "pkg" / "kiki_gallery_bg.wasm").read_bytes()
     print(f"wasm: {len(wasm)} bytes, {len(gzip.compress(wasm, 9))} bytes gzipped")
