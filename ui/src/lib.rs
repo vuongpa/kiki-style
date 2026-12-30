@@ -1,3 +1,4 @@
+mod assets;
 mod button;
 mod choice;
 mod display;
@@ -11,6 +12,7 @@ mod tokens;
 
 pub use kiki_style::rules;
 
+pub use assets::{Assets, icon_names};
 pub use button::{ButtonKind, button, disabled, icon_button, link, pill, toggle_on, tool};
 pub use choice::{checkbox, radio};
 pub use display::{card, dot, ellipsis, section_label};
