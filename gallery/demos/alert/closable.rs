@@ -25,7 +25,7 @@ impl Render for Demo {
                 .child(
                     icon_button("dismiss", ButtonKind::Secondary, sizes)
                         .size(sizes.line)
-                        .child(icon("close", 13., hsl(style().mute)))
+                        .child(icon("close", 16., hsl(style().mute)))
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.closed = true;
                             cx.notify();

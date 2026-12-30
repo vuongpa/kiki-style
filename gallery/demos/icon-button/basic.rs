@@ -13,28 +13,28 @@ impl Render for Demo {
             .child(
                 icon_button("add", ButtonKind::Primary, sizes).child(icon(
                     "plus",
-                    14.,
+                    18.,
                     hsl(style().on_accent),
                 )),
             )
             .child(
                 icon_button("copy", ButtonKind::Secondary, sizes).child(icon(
                     "copy",
-                    14.,
+                    18.,
                     hsl(style().body),
                 )),
             )
             .child(
                 icon_button("delete", ButtonKind::Danger, sizes).child(icon(
                     "trash",
-                    14.,
+                    18.,
                     hsl(style().danger),
                 )),
             )
             .child(disabled(
                 icon_button("off", ButtonKind::Secondary, sizes).child(icon(
                     "search",
-                    14.,
+                    18.,
                     hsl(style().body),
                 )),
             ))

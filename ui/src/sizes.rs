@@ -1,5 +1,6 @@
 use gpui::Pixels;
 use gpui::px;
+use kiki_style::rules::size;
 
 pub const UI_TEXT: f32 = 14.0;
 pub const CONTENT_TEXT: f32 = 13.0;
@@ -14,6 +15,7 @@ pub struct Sizes {
     pub tool_row: Pixels,
     pub bar: Pixels,
     pub tabs: Pixels,
+    pub control: Pixels,
     pub scale: f32,
     pub content: Pixels,
     pub content_line: Pixels,
@@ -36,7 +38,8 @@ impl Sizes {
             row: fit(30.0, 23.0),
             tool_row: fit(24.0, 20.0),
             bar: fit(40.0, 34.0),
-            tabs: fit(34.0, 30.0),
+            tabs: fit(size::CONTROL, 30.0),
+            control: fit(size::CONTROL, size::CONTROL_COMPACT),
             scale,
             content: px(content),
             content_line: px((content * if compact { 1.4_f32 } else { 1.6 }).round()),

@@ -16,6 +16,7 @@ use gpui::prelude::FluentBuilder;
 use gpui::px;
 use gpui::transparent_black;
 use kiki_style::rules;
+use kiki_style::rules::size;
 
 use crate::sizes::Sizes;
 use crate::tokens::hsl;
@@ -30,6 +31,9 @@ pub fn segmented<T: Into<SharedString>>(
 ) -> Stateful<Div> {
     let current = style();
     let on_select = Rc::new(on_select);
+    let labels: Vec<SharedString> = labels.into_iter().map(Into::into).collect();
+    let last = labels.len().saturating_sub(1);
+    let inner = px(rules::radius::BUTTON - 1.);
     let items = labels.into_iter().enumerate().map(move |(index, label)| {
         let on_select = on_select.clone();
         let on = index == selected;
@@ -39,33 +43,35 @@ pub fn segmented<T: Into<SharedString>>(
             .items_center()
             .h_full()
             .px(px(rules::spacing::XL))
-            .rounded(px(rules::radius::CHECKBOX))
+            .when(index == 0, |el| el.rounded_l(inner))
+            .when(index == last, |el| el.rounded_r(inner))
+            .when(index > 0, |el| {
+                el.border_l_1().border_color(hsl(current.boxline))
+            })
             .cursor_pointer()
             .when(on, |el| {
-                el.bg(hsl(current.surface))
-                    .text_color(hsl(current.ink))
+                el.bg(hsl(current.selected))
                     .font_weight(FontWeight::SEMIBOLD)
-                    .shadow_sm()
             })
             .when(!on, |el| {
-                el.hover(|el| el.bg(hsl(style().hover)).text_color(hsl(style().ink)))
+                el.hover(|el| el.bg(hsl(style().hover)))
                     .active(|el| el.bg(hsl(style().selected)))
             })
             .on_click(move |_, window, cx| on_select(index, window, cx))
-            .child(label.into())
+            .child(label)
     });
     div()
         .id(id)
         .flex()
         .flex_none()
         .items_center()
-        .gap(px(2.))
-        .h(px(29. * sizes.scale))
-        .p(px(2.))
-        .rounded(px(rules::radius::CONTROL))
-        .bg(hsl(current.soft))
-        .text_size(sizes.small)
-        .text_color(hsl(current.body))
+        .h(sizes.control)
+        .rounded(px(rules::radius::BUTTON))
+        .border_1()
+        .border_color(hsl(current.boxline))
+        .bg(hsl(current.surface))
+        .text_size(sizes.text)
+        .text_color(hsl(current.ink))
         .whitespace_nowrap()
         .children(items)
 }
@@ -87,8 +93,8 @@ pub fn tabs<T: Into<SharedString>>(
             .flex()
             .items_center()
             .h_full()
-            .px(px(rules::spacing::MD))
-            .border_b_2()
+            .px(px(16.))
+            .border_b(px(size::TAB_BAR))
             .border_color(if on {
                 hsl(current.accent)
             } else {
@@ -115,8 +121,8 @@ pub fn tabs<T: Into<SharedString>>(
         .h(sizes.tabs)
         .border_b_1()
         .border_color(hsl(current.line))
-        .text_size(sizes.small)
-        .text_color(hsl(current.mute))
+        .text_size(sizes.text)
+        .text_color(hsl(current.body))
         .whitespace_nowrap()
         .children(items)
 }

@@ -349,7 +349,7 @@
         {
           "id": "icon",
           "title": "Icon",
-          "summary": "Monochrome SVG icons tinted by the caller.",
+          "summary": "Monochrome SVG icons in four styles, tinted by the caller.",
           "when": [
             "Reinforcing a label, or replacing it where space is tight."
           ],
@@ -357,8 +357,8 @@
             {
               "id": "icon/set",
               "title": "Built-in icons",
-              "description": "Everything kiki_ui::Assets ships.",
-              "height": 260
+              "description": "Every name kiki_ui::Assets ships, from the Phosphor set (MIT). Pick a style.",
+              "height": 420
             },
             {
               "id": "icon/tints",
@@ -389,6 +389,21 @@
               ]
             },
             {
+              "title": "styled_icon(style, name, size, tint) -> Svg",
+              "rows": [
+                [
+                  "style",
+                  "IconStyle",
+                  "Regular, Bold, Fill or Duotone. icon() is Regular."
+                ],
+                [
+                  "name, size, tint",
+                  "",
+                  "As for icon()."
+                ]
+              ]
+            },
+            {
               "title": "Assets",
               "rows": [
                 [
@@ -407,6 +422,16 @@
                   "Path prefix, icons/ by default."
                 ]
               ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Add an icon",
+              "paragraphs": [
+                "Add a line with your name and the Phosphor name to ui/icons.txt, then run the script. The build picks the files up. A third word on the line, such as bold, sets which weight that name shows by default."
+              ],
+              "code": "python3 ui/icons.py",
+              "language": "bash"
             }
           ]
         },

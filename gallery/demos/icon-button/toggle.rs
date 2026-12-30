@@ -13,7 +13,7 @@ impl Render for Demo {
         let sizes = Sizes::default();
         let tint = if self.on { style().accent } else { style().body };
         let button = icon_button("search", ButtonKind::Secondary, sizes)
-            .child(icon("search", 14., hsl(tint)))
+            .child(icon("search", 18., hsl(tint)))
             .tooltip(tooltip("Toggle search", sizes))
             .on_click(cx.listener(|this, _, _, cx| {
                 this.on = !this.on;

@@ -12,6 +12,7 @@ use gpui::prelude::FluentBuilder;
 use gpui::px;
 use kiki_style::Color;
 use kiki_style::rules;
+use kiki_style::rules::size;
 
 use crate::icon::icon;
 use crate::sizes::Sizes;
@@ -25,13 +26,13 @@ pub fn checkbox(checked: bool) -> Div {
         .flex_none()
         .items_center()
         .justify_center()
-        .size(px(14.))
+        .size(px(size::CHECK))
         .rounded(px(rules::radius::CHECKBOX))
-        .border_1()
+        .border(px(size::CHECK_BORDER))
         .border_color(hsl(if checked {
             current.accent
         } else {
-            current.check
+            current.boxline
         }))
         .bg(hsl(if checked {
             current.accent
@@ -39,7 +40,7 @@ pub fn checkbox(checked: bool) -> Div {
             current.surface
         }))
         .when(checked, |this| {
-            this.child(icon("check", 11., hsl(current.on_accent)))
+            this.child(icon("check", 16., hsl(current.on_accent)))
         })
 }
 
@@ -50,17 +51,17 @@ pub fn radio(checked: bool) -> Div {
         .flex_none()
         .items_center()
         .justify_center()
-        .size(px(14.))
+        .size(px(size::CHECK))
         .rounded_full()
-        .border_1()
+        .border(px(size::CHECK_BORDER))
         .border_color(hsl(if checked {
             current.accent
         } else {
-            current.check
+            current.boxline
         }))
         .bg(hsl(current.surface))
         .when(checked, |this| {
-            this.child(div().size(px(8.)).rounded_full().bg(hsl(current.accent)))
+            this.child(div().size(px(10.)).rounded_full().bg(hsl(current.accent)))
         })
 }
 
@@ -76,10 +77,10 @@ pub fn choice(
         .flex_none()
         .items_center()
         .gap(px(rules::spacing::MD))
-        .h(px(26. * sizes.scale))
+        .h(sizes.control)
         .px(px(rules::spacing::SM))
         .rounded(px(rules::radius::CONTROL))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .text_color(hsl(style().ink))
         .whitespace_nowrap()
         .cursor_pointer()
@@ -100,9 +101,9 @@ pub fn switch(id: impl Into<ElementId>, on: bool) -> Stateful<Div> {
         )
     } else {
         (
-            current.check,
-            current.check.mix(current.ink, 0.18),
-            current.check.mix(current.ink, 0.32),
+            current.boxline,
+            current.boxline.mix(current.ink, 0.12),
+            current.boxline.mix(current.ink, 0.24),
             current.surface,
         )
     };
@@ -111,14 +112,14 @@ pub fn switch(id: impl Into<ElementId>, on: bool) -> Stateful<Div> {
         .flex()
         .flex_none()
         .items_center()
-        .w(px(30.))
-        .h(px(18.))
-        .px(px(2.))
+        .w(px(42.))
+        .h(px(23.))
+        .px(px(3.))
         .rounded_full()
         .bg(hsl(rest))
         .cursor_pointer()
         .hover(move |el| el.bg(hsl(hover)))
         .active(move |el| el.bg(hsl(press)))
         .when(on, |el| el.justify_end())
-        .child(div().size(px(14.)).rounded_full().bg(hsl(thumb)))
+        .child(div().size(px(17.)).rounded_full().bg(hsl(thumb)))
 }

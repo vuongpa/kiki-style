@@ -6,33 +6,10 @@ use gpui::SharedString;
 
 use crate::icon::icon_prefix;
 
-macro_rules! icon_files {
-    ($($name:literal => $file:literal),* $(,)?) => {
-        const ICONS: &[(&str, &[u8])] = &[
-            $(($name, include_bytes!(concat!("../assets/icons/", $file, ".svg")))),*
-        ];
-    };
-}
-
-icon_files! {
-    "arc" => "arc",
-    "check" => "check",
-    "chevron-down" => "chevron-down",
-    "circle-check" => "circle-check",
-    "circle-x" => "circle-x",
-    "close" => "x",
-    "copy" => "copy",
-    "inbox" => "inbox",
-    "info" => "info",
-    "plus" => "plus",
-    "ring" => "ring",
-    "search" => "search",
-    "trash" => "trash",
-    "triangle-alert" => "triangle-alert",
-}
+include!(concat!(env!("OUT_DIR"), "/icons.rs"));
 
 pub fn icon_names() -> impl Iterator<Item = &'static str> {
-    ICONS.iter().map(|(name, _)| *name)
+    NAMES.iter().copied()
 }
 
 pub struct Assets;

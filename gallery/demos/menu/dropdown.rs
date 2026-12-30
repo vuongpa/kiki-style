@@ -32,7 +32,7 @@ impl Render for Demo {
                     .child(
                         button("actions", ButtonKind::Secondary, sizes)
                             .child("Actions")
-                            .child(icon("chevron-down", 14., hsl(style().mute)))
+                            .child(icon("chevron-down", 18., hsl(style().mute)))
                             .on_click(cx.listener(|this, _, _, cx| {
                                 this.open = !this.open;
                                 cx.notify();

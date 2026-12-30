@@ -45,10 +45,10 @@ pub fn menu_item(id: impl Into<ElementId>, selected: bool, sizes: Sizes) -> Stat
         .items_center()
         .justify_between()
         .gap(px(rules::spacing::XL))
-        .h(px(26. * sizes.scale))
-        .px(px(rules::spacing::MD))
+        .h(sizes.control)
+        .px(px(rules::spacing::LG))
         .rounded(px(rules::radius::ROW))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .text_color(hsl(current.ink))
         .whitespace_nowrap()
         .cursor_pointer()
@@ -56,11 +56,11 @@ pub fn menu_item(id: impl Into<ElementId>, selected: bool, sizes: Sizes) -> Stat
         .hover(move |el| el.bg(hsl(hover)))
         .active(|el| el.bg(hsl(style().selected)))
         .when(selected, |el| {
-            el.child(div().absolute().right(px(rules::spacing::MD)).child(icon(
+            el.child(div().absolute().right(px(rules::spacing::LG)).child(icon(
                 "check",
-                12.,
+                16.,
                 hsl(current.accent),
             )))
-            .pr(px(28.))
+            .pr(px(32.))
         })
 }

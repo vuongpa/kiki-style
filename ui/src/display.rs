@@ -59,12 +59,12 @@ pub fn tag(label: impl Into<SharedString>, tone: Tone, sizes: Sizes) -> Div {
         .flex_none()
         .items_center()
         .gap(px(rules::spacing::XS))
-        .h(px(20. * sizes.scale))
+        .h(px(24. * sizes.scale))
         .px(px(rules::spacing::MD))
         .rounded(px(rules::radius::CHECKBOX))
         .bg(hsl(tone.soft()))
         .text_color(hsl(tone.ink()))
-        .text_size(sizes.small - px(1.))
+        .text_size(sizes.small)
         .whitespace_nowrap()
         .child(label.into())
 }
@@ -75,7 +75,7 @@ pub fn badge(count: usize, tone: Tone, sizes: Sizes) -> Div {
     } else {
         count.to_string()
     };
-    let height = 16. * sizes.scale;
+    let height = 18. * sizes.scale;
     div()
         .flex()
         .flex_none()
@@ -103,8 +103,8 @@ pub fn kbd(keys: impl Into<SharedString>, sizes: Sizes) -> Div {
         .flex_none()
         .items_center()
         .justify_center()
-        .h(px(20. * sizes.scale))
-        .min_w(px(20. * sizes.scale))
+        .h(px(22. * sizes.scale))
+        .min_w(px(22. * sizes.scale))
         .px(px(rules::spacing::SM))
         .rounded(px(rules::radius::CHECKBOX))
         .border_1()
@@ -126,7 +126,7 @@ pub fn empty(message: impl Into<SharedString>, sizes: Sizes) -> Div {
         .gap(px(rules::spacing::LG))
         .p(px(rules::spacing::XL))
         .w_full()
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .text_color(hsl(style().mute))
         .child(icon("inbox", 32., hsl(style().check)))
         .child(message.into())

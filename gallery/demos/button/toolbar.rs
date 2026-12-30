@@ -15,7 +15,7 @@ impl Render for Demo {
         let sizes = Sizes::default();
         let tools = TOOLS.iter().enumerate().map(|(index, (name, label))| {
             let button = tool(*name)
-                .child(icon(name, 15., hsl(style().body)))
+                .child(icon(name, 18., hsl(style().body)))
                 .tooltip(tooltip(*label, sizes))
                 .on_click(cx.listener(move |this, _, _, cx| {
                     this.active = index;

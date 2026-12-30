@@ -33,6 +33,33 @@ pub fn svg_icon(path: impl Into<SharedString>, size: f32, tint: Hsla) -> Svg {
         .text_color(tint)
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IconStyle {
+    Regular,
+    Bold,
+    Fill,
+    Duotone,
+}
+
+impl IconStyle {
+    fn folder(self) -> &'static str {
+        match self {
+            IconStyle::Regular => "",
+            IconStyle::Bold => "bold/",
+            IconStyle::Fill => "fill/",
+            IconStyle::Duotone => "duotone/",
+        }
+    }
+}
+
 pub fn icon(name: &str, size: f32, tint: Hsla) -> Svg {
-    svg_icon(format!("{}{name}", icon_prefix()), size, tint)
+    styled_icon(IconStyle::Regular, name, size, tint)
+}
+
+pub fn styled_icon(style: IconStyle, name: &str, size: f32, tint: Hsla) -> Svg {
+    svg_icon(
+        format!("{}{}{name}", icon_prefix(), style.folder()),
+        size,
+        tint,
+    )
 }

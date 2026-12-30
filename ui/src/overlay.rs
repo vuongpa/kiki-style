@@ -24,6 +24,7 @@ use gpui::hsla;
 use gpui::point;
 use gpui::px;
 use kiki_style::rules;
+use kiki_style::rules::size;
 
 use crate::button::ButtonKind;
 use crate::button::icon_button;
@@ -127,18 +128,18 @@ pub fn dialog_panel(
         .occlude()
         .flex()
         .flex_col()
-        .gap(px(rules::spacing::XL))
+        .gap(px(14.))
         .w(px(420.))
         .max_w_full()
         .max_h_full()
         .overflow_y_scroll()
-        .p(px(16.))
+        .p(px(20.))
         .rounded(px(rules::radius::DIALOG))
         .border_1()
         .border_color(hsl(style().line))
         .bg(hsl(tones().popup))
         .shadow_lg()
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .line_height(sizes.line)
         .text_color(hsl(style().ink))
         .child(
@@ -149,13 +150,13 @@ pub fn dialog_panel(
                 .gap(px(rules::spacing::MD))
                 .child(
                     div()
-                        .text_size(sizes.text)
+                        .text_size(sizes.text + px(3.))
                         .font_weight(FontWeight::SEMIBOLD)
                         .child(title.into()),
                 )
                 .child(
                     icon_button("kiki-dialog-close", ButtonKind::Secondary, sizes)
-                        .child(icon("close", 14., hsl(style().mute)))
+                        .child(icon("close", size::ICON, hsl(style().mute)))
                         .on_click(move |_, window, cx| on_close(window, cx)),
                 ),
         )
@@ -166,5 +167,5 @@ pub fn dialog_footer() -> Div {
         .flex()
         .flex_none()
         .justify_end()
-        .gap(px(rules::spacing::MD))
+        .gap(px(rules::spacing::LG))
 }

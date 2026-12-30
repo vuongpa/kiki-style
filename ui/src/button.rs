@@ -47,12 +47,12 @@ pub fn button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> State
         .flex_none()
         .items_center()
         .justify_center()
-        .gap(px(rules::spacing::SM))
-        .h(px(26. * sizes.scale))
+        .gap(px(rules::spacing::MD))
+        .h(sizes.control)
         .px(px(14.))
         .rounded(px(rules::radius::BUTTON))
-        .text_size(sizes.small)
-        .font_weight(FontWeight::NORMAL)
+        .text_size(sizes.text)
+        .font_weight(FontWeight::SEMIBOLD)
         .whitespace_nowrap()
         .cursor_pointer();
     match kind {
@@ -83,7 +83,7 @@ pub fn icon_button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> 
         .flex_none()
         .items_center()
         .justify_center()
-        .size(px(26. * sizes.scale))
+        .size(sizes.control)
         .rounded(px(rules::radius::BUTTON))
         .cursor_pointer();
     match kind {
@@ -105,9 +105,7 @@ pub fn icon_button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> 
 }
 
 pub fn toggle_on(el: Stateful<Div>) -> Stateful<Div> {
-    el.bg(hsl(style().selected))
-        .text_color(hsl(style().accent))
-        .font_weight(FontWeight::NORMAL)
+    el.bg(hsl(style().selected)).text_color(hsl(style().accent))
 }
 
 pub fn disabled(el: Stateful<Div>) -> Stateful<Div> {
@@ -148,7 +146,7 @@ pub fn link(
         .id(id)
         .flex_none()
         .text_color(hsl(style().accent))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .cursor_pointer()
         .hover(|el| el.underline().text_color(hsl(style().accent_hover)))
         .child(label.into())

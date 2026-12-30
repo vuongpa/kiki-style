@@ -25,7 +25,7 @@ pub use choice::{checkbox, choice, radio, switch};
 pub use display::{badge, card, dot, ellipsis, empty, kbd, section_label, tag};
 pub use feedback::{alert, progress, spinner, toast, toast_action};
 pub use fit::Fit;
-pub use icon::{icon, icon_prefix, set_icon_prefix, svg_icon};
+pub use icon::{IconStyle, icon, icon_prefix, set_icon_prefix, styled_icon, svg_icon};
 pub use input::{field_box, input_box, input_slot, text_input};
 pub use layout::{divider, divider_vertical};
 pub use menu::{menu_item, menu_panel};

@@ -4,7 +4,7 @@ pub mod radius {
     pub const BUTTON: f32 = 7.0;
     pub const CONTROL: f32 = 6.0;
     pub const ROW: f32 = 6.0;
-    pub const INPUT: f32 = 6.0;
+    pub const INPUT: f32 = 7.0;
     pub const CHECKBOX: f32 = 4.0;
     pub const MENU: f32 = 8.0;
     pub const DIALOG: f32 = 12.0;
@@ -24,6 +24,15 @@ pub mod text {
     pub const CONTENT: f32 = 13.0;
     pub const CODE: f32 = 12.0;
     pub const SECTION_LABEL: f32 = 11.0;
+}
+
+pub mod size {
+    pub const CONTROL: f32 = 34.0;
+    pub const CONTROL_COMPACT: f32 = 28.0;
+    pub const ICON: f32 = 18.0;
+    pub const CHECK: f32 = 20.0;
+    pub const CHECK_BORDER: f32 = 1.5;
+    pub const TAB_BAR: f32 = 3.0;
 }
 
 pub const SECTION_LABEL_TRACKING: f32 = 0.06;

@@ -20,7 +20,7 @@ impl Render for Demo {
             )
             .child(
                 icon_button("copy", ButtonKind::Secondary, sizes)
-                    .child(icon("copy", 14., hsl(style().body)))
+                    .child(icon("copy", 18., hsl(style().body)))
                     .tooltip(tooltip("Copy path", sizes)),
             )
     }

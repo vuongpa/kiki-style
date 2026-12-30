@@ -17,7 +17,7 @@ impl Render for Demo {
             .items_center()
             .gap(px(8.))
             .w(px(300.))
-            .child(icon("search", 15., hsl(style().mute)))
+            .child(icon("search", 18., hsl(style().mute)))
             .child(text_input(&search, true, sizes, window, cx))
     }
 }

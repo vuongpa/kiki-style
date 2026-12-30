@@ -29,7 +29,7 @@ impl Render for Demo {
                     .cursor_pointer()
                     .hover(|el| el.bg(hsl(Tone::Accent.ink()).opacity(0.16)))
                     .active(|el| el.bg(hsl(Tone::Accent.ink()).opacity(0.28)))
-                    .child(icon("close", 12., hsl(Tone::Accent.ink())))
+                    .child(icon("close", 16., hsl(Tone::Accent.ink())))
                     .on_click(cx.listener(move |this, _, _, cx| {
                         this.tags.retain(|tag| *tag != name);
                         cx.notify();

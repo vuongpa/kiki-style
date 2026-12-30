@@ -26,8 +26,8 @@ pub fn input_box(sizes: Sizes) -> Div {
     div()
         .flex()
         .items_center()
-        .h(px(29. * sizes.scale))
-        .px(px(9.))
+        .h(sizes.control)
+        .px(px(11.))
         .rounded(px(rules::radius::INPUT))
         .border_1()
         .border_color(hsl(style().boxline))
@@ -74,10 +74,10 @@ pub fn text_input(
         .flex()
         .items_center()
         .gap(px(rules::spacing::SM))
-        .h(px(29. * sizes.scale))
+        .h(sizes.control)
         .w_full()
         .min_w_0()
-        .px(px(9.))
+        .px(px(11.))
         .rounded(px(rules::radius::INPUT))
         .border_1()
         .border_color(hsl(if focused {
@@ -86,7 +86,7 @@ pub fn text_input(
             current.boxline
         }))
         .bg(hsl(current.surface))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .line_height(sizes.line)
         .text_color(hsl(current.ink))
         .when(disabled, |this| this.opacity(rules::DISABLED_OPACITY))
@@ -104,9 +104,9 @@ pub fn text_input(
                     ButtonKind::Secondary,
                     sizes,
                 )
-                .size(px(20.))
+                .size(px(22.))
                 .mr(px(-4.))
-                .child(icon("close", 12., hsl(current.mute)))
+                .child(icon("close", 14., hsl(current.mute)))
                 .on_click(move |_, window, cx| {
                     cleared.update(cx, |input, cx| {
                         input.clean(window, cx);

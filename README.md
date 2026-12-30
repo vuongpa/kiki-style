@@ -13,7 +13,7 @@ Live components and docs: <https://vuongpa.github.io/kiki-style/>
 ## Layers
 
 - **Frame** — outer chrome (top bar, sidebar, tab bar, status bar) sits on `frame`
-  (`#f6f7f9` family). Flat. Layers separate by tone and spacing, not by drawing a border
+  (`#eef0f4` family). Flat. Layers separate by tone and spacing, not by drawing a border
   everywhere.
 - **Surface** — content sits on `surface` (`#ffffff`). Popups, menus, dialogs, and cards
   float above it on `popup` with a shadow.
@@ -25,26 +25,26 @@ Live components and docs: <https://vuongpa.github.io/kiki-style/>
 | Token | Value | Use |
 |---|---|---|
 | surface | `#ffffff` | content, popup |
-| frame | `#f6f7f9` | outer chrome |
+| frame | `#eef0f4` | outer chrome |
 | soft | `#edf0f4` | secondary hover, pills |
-| hover | `#e0e5ec` | row/button hover |
-| selected | `#e0e7ff` | selected row (accent tint) |
+| hover | `#e4e8ef` | row/button hover |
+| selected | `#dbe3ff` | selected row (accent tint) |
 | bubble | `#f2f6ff` | agent/message bubbles |
 | code | `#f6f8fa` | code block background |
-| ink | `#1a1c20` | primary text |
-| body | `#3c414c` | content text |
-| mute | `#667085` | secondary text, timestamps |
-| line | `#dce0e7` | soft border (rows, dividers) |
-| boxline | `#c2c8d2` | box/card border, unchecked controls |
+| ink | `#121418` | primary text |
+| body | `#353a45` | content text |
+| mute | `#555d6d` | secondary text, timestamps |
+| line | `#dde1e8` | soft border (rows, dividers) |
+| boxline | `#b9c0cd` | box/card border, unchecked controls |
 | check | `#8b94a6` | unchecked checkbox/radio border |
-| accent | `#4263eb` | primary button, links, focus |
-| accent_hover | `#3450c4` | primary hover (hand-tuned token) |
+| accent | `#3451d1` | primary button, links, focus |
+| accent_hover | `#2a42ad` | primary hover (hand-tuned token) |
 | on_accent | `#ffffff` | text/glyph on accent |
-| link | `#3b5bdb` | link text |
+| link | `#2f49bd` | link text |
 | blue / green / amber / purple / orange / red | primer hues | badges, status, icons |
-| danger `#c92a2a`, warn `#e67700`, needs `#e8590d` | | attention badges |
+| danger `#b42318`, warn `#e67700`, needs `#e8590d` | | attention badges |
 | add_ink `#2b8a3e`, add_soft `#e6f4e8` | | diff added |
-| del_soft `#fbe9e9` | | diff removed, danger button background |
+| del_soft `#fde8e6` | | diff removed, danger button background |
 | warn_soft `#fff4d6`, warn_ink `#7a5200` | | warning surfaces |
 | banner / banner_ink / banner_line / danger_line | | error banners |
 | toast / toast_error / toast_ink / toast_link / toast_mute | | toast set |
@@ -65,12 +65,14 @@ Live components and docs: <https://vuongpa.github.io/kiki-style/>
 | Element | Radius |
 |---|---|
 | button, icon button | `radius::BUTTON` 7 |
-| control, input, row, tool | `radius::CONTROL` 6 |
+| input, select, segmented | `radius::INPUT` / `radius::BUTTON` 7 |
+| control, row, tool | `radius::CONTROL` 6 |
 | checkbox | `radius::CHECKBOX` 4 |
 | menu, popup | `radius::MENU` 8 |
 | dialog, card | `radius::DIALOG` / `radius::CARD` 12 |
 
-Control heights 26–29 px, input 29 px. Shadows: `shadow_md` on cards and composer,
+Buttons, inputs, selects and menu items are `size::CONTROL` 34 px tall, 28 px in the
+compact density, with 14 px text. Checkbox and radio are `size::CHECK` 20 px. Shadows: `shadow_md` on cards and composer,
 `shadow_lg` on menus and dialogs. No shadow on anything flat in the frame.
 
 ## Interaction states
@@ -86,7 +88,7 @@ states. Disabled is uniform: `opacity(0.45)`, no hover.
 | Ghost / icon button | `body` icon | `hover` bg + `ink` icon | `selected` bg | `selected` bg + `accent` icon, semibold |
 | Pill / toggle | `soft` bg, `body` text | `hover` bg + `ink` text | `selected` bg | `selected` bg + `accent` text, semibold |
 | Sidebar row / tab | transparent, `ink` text | `hover` bg | — | `selected` bg + `ink` semibold + 2px `accent` left bar |
-| Checkbox / radio | `check` border 1.5px | — | — | `accent` bg + `on_accent` glyph |
+| Checkbox / radio | `boxline` border 1.5px | — | — | `accent` bg + `on_accent` glyph |
 | Input | `boxline` border 1px | — | — | focus: `accent` border 1.5px |
 
 Hover on an already-selected row must not flatten it: use

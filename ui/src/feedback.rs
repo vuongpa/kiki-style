@@ -18,6 +18,7 @@ use gpui::div;
 use gpui::px;
 use gpui::relative;
 use kiki_style::rules;
+use kiki_style::rules::size;
 
 use crate::icon::icon;
 use crate::sizes::Sizes;
@@ -67,13 +68,13 @@ pub fn alert(tone: Tone, sizes: Sizes) -> Div {
         .gap(px(rules::spacing::MD))
         .w_full()
         .px(px(rules::spacing::XL))
-        .py(px(rules::spacing::LG))
+        .py(px(rules::spacing::XL))
         .rounded(px(rules::radius::MENU))
         .border_1()
         .border_color(hsl(tone.soft().mix(tone.solid(), 0.35)))
         .bg(hsl(tone.soft()))
         .text_color(hsl(style().ink))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .line_height(sizes.line)
         .child(
             div()
@@ -81,7 +82,7 @@ pub fn alert(tone: Tone, sizes: Sizes) -> Div {
                 .flex_none()
                 .items_center()
                 .h(sizes.line)
-                .child(icon(mark, 15., hsl(tone.ink()))),
+                .child(icon(mark, size::ICON, hsl(tone.ink()))),
         )
 }
 
@@ -115,9 +116,9 @@ pub fn toast(tone: Tone, message: impl Into<SharedString>, sizes: Sizes) -> Div 
         .flex_none()
         .items_center()
         .gap(px(rules::spacing::LG))
-        .w(px(320.))
+        .w(px(340.))
         .px(px(rules::spacing::XL))
-        .py(px(rules::spacing::LG))
+        .py(px(rules::spacing::XL))
         .rounded(px(rules::radius::MENU))
         .bg(hsl(if tone == Tone::Danger {
             current.toast_error
@@ -125,10 +126,10 @@ pub fn toast(tone: Tone, message: impl Into<SharedString>, sizes: Sizes) -> Div 
             current.toast
         }))
         .text_color(hsl(current.toast_ink))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .line_height(sizes.line)
         .shadow_lg()
-        .child(icon(mark, 15., hsl(current.toast_ink)))
+        .child(icon(mark, size::ICON, hsl(current.toast_ink)))
         .child(div().flex_1().min_w_0().child(message.into()))
 }
 
@@ -143,7 +144,7 @@ pub fn toast_action(
         .flex_none()
         .px(px(rules::spacing::SM))
         .rounded(px(rules::radius::CHECKBOX))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .text_color(tint)
         .font_weight(FontWeight::SEMIBOLD)
         .cursor_pointer()

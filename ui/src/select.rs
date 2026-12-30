@@ -90,9 +90,10 @@ pub fn select<T: Into<SharedString>>(
         .flex_none()
         .items_center()
         .gap(px(rules::spacing::MD))
-        .h(px(29. * sizes.scale))
-        .min_w(px(160.))
-        .px(px(9.))
+        .h(sizes.control)
+        .min_w(px(190.))
+        .pl(px(11.))
+        .pr(px(rules::spacing::LG))
         .rounded(px(rules::radius::INPUT))
         .border_1()
         .border_color(hsl(if open {
@@ -101,7 +102,7 @@ pub fn select<T: Into<SharedString>>(
             current.boxline
         }))
         .bg(hsl(current.surface))
-        .text_size(sizes.small)
+        .text_size(sizes.text)
         .text_color(hsl(if empty { current.mute } else { current.ink }))
         .cursor_pointer()
         .hover(|el| el.bg(hsl(style().hover)))
@@ -121,7 +122,7 @@ pub fn select<T: Into<SharedString>>(
                 .flex_1()
                 .child(chosen.unwrap_or(placeholder.into())),
         )
-        .child(icon("chevron-down", 14., hsl(current.mute)))
+        .child(icon("chevron-down", 16., hsl(current.mute)))
         .when(open, |this| {
             let width = trigger.get().size.width;
             let outside = state.clone();
@@ -147,7 +148,7 @@ pub fn select<T: Into<SharedString>>(
                             .track_focus(&focus)
                             .mt(px(rules::spacing::XS))
                             .w(width)
-                            .max_h(px(216.))
+                            .max_h(px(260.))
                             .overflow_y_scroll()
                             .on_mouse_down_out(move |event, window, cx| {
                                 if !trigger.get().contains(&event.position) {
