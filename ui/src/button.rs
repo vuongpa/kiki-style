@@ -112,6 +112,8 @@ pub fn toggle_on(el: Stateful<Div>) -> Stateful<Div> {
 
 pub fn disabled(el: Stateful<Div>) -> Stateful<Div> {
     el.opacity(rules::DISABLED_OPACITY)
+        .cursor_default()
+        .child(div().absolute().inset_0().block_mouse_except_scroll())
 }
 
 pub fn pill(
