@@ -40,7 +40,7 @@ pub fn checkbox(checked: bool) -> Div {
             current.surface
         }))
         .when(checked, |this| {
-            this.child(icon("check", 16., hsl(current.on_accent)))
+            this.child(icon("check", 14., hsl(current.on_accent)))
         })
 }
 

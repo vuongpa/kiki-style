@@ -122,7 +122,7 @@ pub fn select<T: Into<SharedString>>(
                 .flex_1()
                 .child(chosen.unwrap_or(placeholder.into())),
         )
-        .child(icon("chevron-down", 16., hsl(current.mute)))
+        .child(icon("chevron-down", 15., hsl(current.mute)))
         .when(open, |this| {
             let width = trigger.get().size.width;
             let outside = state.clone();
