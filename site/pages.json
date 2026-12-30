@@ -1,0 +1,1488 @@
+{
+  "groups": [
+    {
+      "title": "Overview",
+      "pages": [
+        {
+          "id": "introduction",
+          "title": "KiKi UI",
+          "summary": "A small component library for GPUI desktop apps, built on the KiKi modern design tokens. Every demo on this site is the real Rust code running in your browser.",
+          "sections": [
+            {
+              "title": "How it looks",
+              "list": [
+                "Two chrome layers: a flat frame around a white surface.",
+                "Soft borders and tone steps separate areas. Shadows appear only on floating elements.",
+                "Every clickable element has its own rest, hover, press, selected and disabled state.",
+                "One 14 px interface size, 13 px for reading surfaces, 12 px for code."
+              ]
+            },
+            {
+              "title": "How it is used",
+              "paragraphs": [
+                "Components are plain functions that return GPUI elements. You chain the usual GPUI methods on them, so there is no builder type or trait to learn.",
+                "Where a component needs your state, you pass the current value in and get a callback. Where it needs its own open state, it keeps it with use_keyed_state."
+              ]
+            },
+            {
+              "title": "About these demos",
+              "paragraphs": [
+                "Each demo is a GPUI application compiled to WebAssembly and drawn on its own canvas. The source shown under a demo is exactly the file that was compiled.",
+                "A desktop browser with WebGPU or WebGL 2 is needed. Text in a demo cannot be selected like page text, and native features such as system menus do not exist on the web."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "getting-started",
+          "title": "Getting started",
+          "summary": "Add the two crates, initialise the library once, pick a palette and render.",
+          "sections": [
+            {
+              "title": "Add the dependencies",
+              "code": "[dependencies]\ngpui = \"=0.3.0\"\ngpui_platform = { version = \"=0.3.0\", features = [\"font-kit\", \"wayland\", \"x11\", \"runtime_shaders\"] }\nkiki-style = { git = \"https://github.com/vuongpa/kiki-style\" }\nkiki-ui = { git = \"https://github.com/vuongpa/kiki-style\" }",
+              "language": "toml"
+            },
+            {
+              "title": "Initialise",
+              "paragraphs": [
+                "Call init once before opening a window. It registers the key bindings used by text inputs. set_theme maps a palette to the colors of every component, and Assets serves the built-in icons."
+              ],
+              "code": "gpui_platform::application()\n    .with_assets(kiki_ui::Assets)\n    .run(|cx| {\n        kiki_ui::init(cx);\n        kiki_ui::set_theme(&kiki_style::LIGHT);\n    });",
+              "language": "rust"
+            },
+            {
+              "title": "Dark mode",
+              "paragraphs": [
+                "Set another palette and refresh the windows."
+              ],
+              "code": "kiki_ui::set_theme(&kiki_style::dark());\ncx.refresh_windows();",
+              "language": "rust"
+            },
+            {
+              "title": "Use a component",
+              "code": "button(\"save\", ButtonKind::Primary, Sizes::default())\n    .child(\"Save\")\n    .on_click(cx.listener(|this, _, _, cx| this.save(cx)))",
+              "language": "rust"
+            },
+            {
+              "title": "With your own assets",
+              "paragraphs": [
+                "If your app already has an AssetSource, delegate the icon paths to kiki_ui::Assets when your own lookup finds nothing. set_icon_prefix changes the path the icons are loaded from."
+              ],
+              "code": "fn load(&self, path: &str) -> Result<Option<Cow<'static, [u8]>>> {\n    match MyFiles::get(path) {\n        Some(bytes) => Ok(Some(bytes)),\n        None => kiki_ui::Assets.load(path),\n    }\n}",
+              "language": "rust"
+            },
+            {
+              "title": "Custom colors",
+              "paragraphs": [
+                "set_theme covers the standard palettes. An app with its own theme can instead fill Style and Tones by hand with set_style and set_tones."
+              ]
+            },
+            {
+              "title": "On the web",
+              "paragraphs": [
+                "GPUI has no system fonts in the browser and resolves the default UI font to IBM Plex Sans. Load that family with add_fonts before opening a window, or text drawn outside your root view, such as a tooltip, cannot find a font."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tokens",
+          "title": "Design tokens",
+          "summary": "The swatches and samples below are drawn from the kiki_style crate at run time, so they match what the components use.",
+          "demos": [
+            {
+              "id": "tokens/light",
+              "title": "Light palette",
+              "description": "LIGHT, the default. Twenty four of the tokens a component is likely to use.",
+              "height": 370
+            },
+            {
+              "id": "tokens/dark",
+              "title": "Dark palette",
+              "description": "dark(), derived from DARK_TINT by fixed ratios.",
+              "height": 370
+            },
+            {
+              "id": "tokens/type",
+              "title": "Type scale",
+              "description": "The system UI font for the interface, Meslo for code only. On the web that is IBM Plex Sans.",
+              "height": 170
+            },
+            {
+              "id": "tokens/radius",
+              "title": "Radius",
+              "description": "Corner radius per element family.",
+              "height": 140
+            },
+            {
+              "id": "tokens/spacing",
+              "title": "Spacing",
+              "description": "Gaps come from this scale. The bars are drawn eight times wider than the value.",
+              "height": 170
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "General",
+      "pages": [
+        {
+          "id": "button",
+          "title": "Button",
+          "summary": "Runs an action when clicked.",
+          "when": [
+            "The user starts an operation: save, send, delete.",
+            "Use one primary button per area and secondary buttons for the rest.",
+            "Use danger only for actions that destroy something."
+          ],
+          "demos": [
+            {
+              "id": "button/kinds",
+              "title": "Kinds",
+              "description": "Primary, secondary and danger.",
+              "height": 80
+            },
+            {
+              "id": "button/counter",
+              "title": "Click",
+              "description": "Attach a listener with on_click.",
+              "height": 80
+            },
+            {
+              "id": "button/states",
+              "title": "States",
+              "description": "Disabled, selected and loading.",
+              "height": 80
+            },
+            {
+              "id": "button/sizes",
+              "title": "Sizes",
+              "description": "Sizes scales height and text together.",
+              "height": 80
+            },
+            {
+              "id": "button/toolbar",
+              "title": "Toolbar",
+              "description": "tool is a square ghost button for toolbars. Mark the active one with toggle_on.",
+              "height": 110
+            }
+          ],
+          "api": [
+            {
+              "title": "button(id, kind, sizes) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "kind",
+                  "ButtonKind",
+                  "Primary, Secondary or Danger."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            },
+            {
+              "title": "Modifiers",
+              "rows": [
+                [
+                  "tool(id)",
+                  "Stateful<Div>",
+                  "Square ghost button for toolbars."
+                ],
+                [
+                  "toggle_on(el)",
+                  "Stateful<Div>",
+                  "Draws the selected state."
+                ],
+                [
+                  "disabled(el)",
+                  "Stateful<Div>",
+                  "Fades the element and blocks the pointer. Works with every clickable component."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "icon-button",
+          "title": "Icon button",
+          "summary": "A square button that holds a single icon.",
+          "when": [
+            "Space is tight and the icon is widely understood.",
+            "Add a tooltip that names the action."
+          ],
+          "demos": [
+            {
+              "id": "icon-button/basic",
+              "title": "Kinds",
+              "description": "The same three kinds as buttons. Secondary has no border.",
+              "height": 80
+            },
+            {
+              "id": "icon-button/toggle",
+              "title": "Toggle",
+              "description": "Keep the flag in your view and apply toggle_on.",
+              "height": 110
+            }
+          ],
+          "api": [
+            {
+              "title": "icon_button(id, kind, sizes) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "kind",
+                  "ButtonKind",
+                  "Primary, Secondary or Danger."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pill",
+          "title": "Pill",
+          "summary": "A rounded chip that can be pressed, for filters and compact selectors.",
+          "when": [
+            "Toggling filters.",
+            "Showing a current choice that opens something when clicked."
+          ],
+          "demos": [
+            {
+              "id": "pill/basic",
+              "title": "Basic",
+              "description": "A label on a soft background.",
+              "height": 80
+            },
+            {
+              "id": "pill/filter",
+              "title": "Filters",
+              "description": "Combine with toggle_on for multiple selection.",
+              "height": 120
+            }
+          ],
+          "api": [
+            {
+              "title": "pill(id, label, sizes) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "label",
+                  "impl Into<SharedString>",
+                  "Text inside the pill."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "link",
+          "title": "Link",
+          "summary": "Text that performs a navigation or a light action.",
+          "when": [
+            "An action that should not compete with buttons."
+          ],
+          "demos": [
+            {
+              "id": "link/basic",
+              "title": "Basic",
+              "description": "Underlines on hover.",
+              "height": 70
+            },
+            {
+              "id": "link/action",
+              "title": "Action",
+              "description": "A link that expands content.",
+              "height": 150
+            }
+          ],
+          "api": [
+            {
+              "title": "link(id, label, sizes) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "label",
+                  "impl Into<SharedString>",
+                  "Link text."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "icon",
+          "title": "Icon",
+          "summary": "Monochrome SVG icons tinted by the caller.",
+          "when": [
+            "Reinforcing a label, or replacing it where space is tight."
+          ],
+          "demos": [
+            {
+              "id": "icon/set",
+              "title": "Built-in icons",
+              "description": "Everything kiki_ui::Assets ships.",
+              "height": 260
+            },
+            {
+              "id": "icon/tints",
+              "title": "Size and tint",
+              "description": "Pass the size in pixels and any color.",
+              "height": 80
+            }
+          ],
+          "api": [
+            {
+              "title": "icon(name, size, tint) -> Svg",
+              "rows": [
+                [
+                  "name",
+                  "&str",
+                  "Icon name, resolved under the icon prefix."
+                ],
+                [
+                  "size",
+                  "f32",
+                  "Width and height in pixels."
+                ],
+                [
+                  "tint",
+                  "Hsla",
+                  "Fill or stroke color."
+                ]
+              ]
+            },
+            {
+              "title": "Assets",
+              "rows": [
+                [
+                  "Assets",
+                  "AssetSource",
+                  "Serves the built-in icons."
+                ],
+                [
+                  "icon_names()",
+                  "Iterator",
+                  "Names of the built-in icons."
+                ],
+                [
+                  "set_icon_prefix(prefix)",
+                  "",
+                  "Path prefix, icons/ by default."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "typography",
+          "title": "Typography",
+          "summary": "Section labels and single line truncation.",
+          "when": [
+            "Naming a group in a sidebar or panel.",
+            "Keeping a long title on one line."
+          ],
+          "demos": [
+            {
+              "id": "typography/section-label",
+              "title": "Section label",
+              "description": "Small muted uppercase heading. Pass the text already in capitals.",
+              "height": 110
+            },
+            {
+              "id": "typography/ellipsis",
+              "title": "Ellipsis",
+              "description": "Cuts overflowing text with an ellipsis.",
+              "height": 110
+            }
+          ],
+          "api": [
+            {
+              "title": "Functions",
+              "rows": [
+                [
+                  "section_label(label)",
+                  "Div",
+                  "11 px muted group heading."
+                ],
+                [
+                  "ellipsis()",
+                  "Div",
+                  "One line box that truncates its child."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Layout",
+      "pages": [
+        {
+          "id": "card",
+          "title": "Card",
+          "summary": "A rounded surface with a shadow that groups related content.",
+          "when": [
+            "Content that floats above the surface, such as a composer or a summary."
+          ],
+          "demos": [
+            {
+              "id": "card/basic",
+              "title": "Basic",
+              "description": "Add padding and children as needed.",
+              "height": 200
+            }
+          ],
+          "api": [
+            {
+              "title": "card() -> Div",
+              "rows": [
+                [
+                  "",
+                  "",
+                  "A flex column with radius 12 and a medium shadow."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "divider",
+          "title": "Divider",
+          "summary": "A one pixel soft line between groups.",
+          "when": [
+            "Separating sections when spacing alone is not enough."
+          ],
+          "demos": [
+            {
+              "id": "divider/horizontal",
+              "title": "Horizontal",
+              "description": "Between stacked rows.",
+              "height": 160
+            },
+            {
+              "id": "divider/vertical",
+              "title": "Vertical",
+              "description": "Between inline actions.",
+              "height": 70
+            }
+          ],
+          "api": [
+            {
+              "title": "Functions",
+              "rows": [
+                [
+                  "divider()",
+                  "Div",
+                  "Full width line."
+                ],
+                [
+                  "divider_vertical()",
+                  "Div",
+                  "Line 14 px tall."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Navigation",
+      "pages": [
+        {
+          "id": "tabs",
+          "title": "Tabs",
+          "summary": "An underlined row that switches between views of the same context.",
+          "when": [
+            "Peer views such as changes, files and terminal."
+          ],
+          "demos": [
+            {
+              "id": "tabs/basic",
+              "title": "Basic",
+              "description": "Pass the selected index and update it in on_select.",
+              "height": 120
+            },
+            {
+              "id": "tabs/disabled",
+              "title": "Disabled",
+              "description": "Wrap the row in disabled.",
+              "height": 90
+            }
+          ],
+          "api": [
+            {
+              "title": "tabs(id, labels, selected, sizes, on_select) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "labels",
+                  "IntoIterator<Item: Into<SharedString>>",
+                  "One label per tab."
+                ],
+                [
+                  "selected",
+                  "usize",
+                  "Index of the active tab."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ],
+                [
+                  "on_select",
+                  "Fn(usize, &mut Window, &mut App)",
+                  "Called with the clicked index."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "segmented",
+          "title": "Segmented",
+          "summary": "A compact control that picks one of a few options.",
+          "when": [
+            "Two to four mutually exclusive choices, all visible at once."
+          ],
+          "demos": [
+            {
+              "id": "segmented/basic",
+              "title": "Basic",
+              "description": "Enabled and disabled.",
+              "height": 130
+            },
+            {
+              "id": "segmented/views",
+              "title": "Switch a view",
+              "description": "The choice changes what is rendered.",
+              "height": 220
+            }
+          ],
+          "api": [
+            {
+              "title": "segmented(id, labels, selected, sizes, on_select) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "labels",
+                  "IntoIterator<Item: Into<SharedString>>",
+                  "One label per segment."
+                ],
+                [
+                  "selected",
+                  "usize",
+                  "Index of the active segment."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ],
+                [
+                  "on_select",
+                  "Fn(usize, &mut Window, &mut App)",
+                  "Called with the clicked index."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "menu",
+          "title": "Menu",
+          "summary": "A floating panel of rows. Use it to build dropdowns and context menus.",
+          "when": [
+            "A list of actions or choices that does not need to stay on screen."
+          ],
+          "demos": [
+            {
+              "id": "menu/basic",
+              "title": "Panel and items",
+              "description": "Selection, a shortcut hint and a disabled row.",
+              "height": 210
+            },
+            {
+              "id": "menu/dropdown",
+              "title": "Dropdown",
+              "description": "Open the panel under a button and close it on an outside click.",
+              "height": 180
+            }
+          ],
+          "api": [
+            {
+              "title": "menu_panel() -> Div",
+              "rows": [
+                [
+                  "",
+                  "",
+                  "Popup background, border and large shadow. Position it yourself."
+                ]
+              ]
+            },
+            {
+              "title": "menu_item(id, selected, sizes) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "selected",
+                  "bool",
+                  "Tints the row and draws a check."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Data entry",
+      "pages": [
+        {
+          "id": "checkbox",
+          "title": "Checkbox",
+          "summary": "Turns independent options on or off.",
+          "when": [
+            "Any number of options may be chosen.",
+            "For a setting that applies immediately, consider a switch."
+          ],
+          "demos": [
+            {
+              "id": "checkbox/states",
+              "title": "States",
+              "description": "choice adds a clickable labelled row around the mark.",
+              "height": 80
+            },
+            {
+              "id": "checkbox/group",
+              "title": "Group",
+              "description": "A parent box that selects all children.",
+              "height": 180
+            }
+          ],
+          "api": [
+            {
+              "title": "checkbox(checked) -> Div",
+              "rows": [
+                [
+                  "checked",
+                  "bool",
+                  "Draws the mark only."
+                ]
+              ]
+            },
+            {
+              "title": "choice(id, mark, label, sizes) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "mark",
+                  "impl IntoElement",
+                  "A checkbox or radio mark."
+                ],
+                [
+                  "label",
+                  "impl Into<SharedString>",
+                  "Row text."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "radio",
+          "title": "Radio",
+          "summary": "Picks exactly one option from a short list.",
+          "when": [
+            "All options should stay visible.",
+            "For more than about five options, use a select."
+          ],
+          "demos": [
+            {
+              "id": "radio/states",
+              "title": "States",
+              "description": "Selected, unselected and disabled.",
+              "height": 80
+            },
+            {
+              "id": "radio/group",
+              "title": "Group",
+              "description": "Keep the selected index in your view.",
+              "height": 170
+            }
+          ],
+          "api": [
+            {
+              "title": "radio(checked) -> Div",
+              "rows": [
+                [
+                  "checked",
+                  "bool",
+                  "Draws the mark only. Wrap it with choice."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "switch",
+          "title": "Switch",
+          "summary": "An immediate on or off control.",
+          "when": [
+            "The change takes effect as soon as it is toggled."
+          ],
+          "demos": [
+            {
+              "id": "switch/basic",
+              "title": "Basic",
+              "description": "Flip your flag in on_click.",
+              "height": 70
+            },
+            {
+              "id": "switch/settings",
+              "title": "Settings list",
+              "description": "Switches aligned at the end of each row.",
+              "height": 180
+            }
+          ],
+          "api": [
+            {
+              "title": "switch(id, on) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "on",
+                  "bool",
+                  "Current value."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "title": "Input",
+          "summary": "A single line text field with selection, clipboard and IME support.",
+          "when": [
+            "Free text such as a name, a path or a search query."
+          ],
+          "demos": [
+            {
+              "id": "input/basic",
+              "title": "Basic",
+              "description": "Keep the InputState with use_keyed_state. The second field is disabled.",
+              "height": 130
+            },
+            {
+              "id": "input/clearable",
+              "title": "Clearable",
+              "description": "Pass true to show a clear button once there is text.",
+              "height": 80
+            },
+            {
+              "id": "input/live",
+              "title": "Live value",
+              "description": "Read the value while the user types.",
+              "height": 110
+            }
+          ],
+          "api": [
+            {
+              "title": "text_input(state, clearable, sizes, window, cx) -> InputBase",
+              "rows": [
+                [
+                  "state",
+                  "&Entity<InputState>",
+                  "Holds text, cursor, placeholder and disabled flag."
+                ],
+                [
+                  "clearable",
+                  "bool",
+                  "Shows a clear button."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ],
+                [
+                  "window, cx",
+                  "",
+                  "Needed to draw focus and editor colors."
+                ]
+              ]
+            },
+            {
+              "title": "InputState",
+              "rows": [
+                [
+                  "InputState::new(window, cx)",
+                  "",
+                  "Create inside use_keyed_state or cx.new."
+                ],
+                [
+                  ".placeholder(text)",
+                  "",
+                  "Hint shown while empty."
+                ],
+                [
+                  ".default_value(text)",
+                  "",
+                  "Initial text."
+                ],
+                [
+                  ".value()",
+                  "SharedString",
+                  "Current text."
+                ],
+                [
+                  "InputEvent",
+                  "",
+                  "Subscribe for Change, PressEnter, Focus and Blur."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "select",
+          "title": "Select",
+          "summary": "A trigger that opens a list to pick one value.",
+          "when": [
+            "More than a few options, or little room to show them."
+          ],
+          "demos": [
+            {
+              "id": "select/basic",
+              "title": "Basic",
+              "description": "Starts empty with a placeholder. Escape or an outside click closes it.",
+              "height": 210
+            },
+            {
+              "id": "select/long-list",
+              "title": "Long list",
+              "description": "The list scrolls after 216 px.",
+              "height": 290,
+              "scroll": true
+            },
+            {
+              "id": "select/disabled",
+              "title": "Disabled",
+              "description": "Wrap it in disabled.",
+              "height": 80
+            }
+          ],
+          "api": [
+            {
+              "title": "select(id, options, selected, placeholder, sizes, on_select, window, cx) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "options",
+                  "IntoIterator<Item: Into<SharedString>>",
+                  "Option labels."
+                ],
+                [
+                  "selected",
+                  "Option<usize>",
+                  "Index of the chosen option."
+                ],
+                [
+                  "placeholder",
+                  "impl Into<SharedString>",
+                  "Shown while nothing is chosen."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ],
+                [
+                  "on_select",
+                  "Fn(usize, &mut Window, &mut App)",
+                  "Called with the picked index."
+                ],
+                [
+                  "window, cx",
+                  "",
+                  "Used to keep the open state under id."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Data display",
+      "pages": [
+        {
+          "id": "tag",
+          "title": "Tag",
+          "summary": "A short label that states a category or status.",
+          "when": [
+            "Marking the state of an item in a list."
+          ],
+          "demos": [
+            {
+              "id": "tag/tones",
+              "title": "Tones",
+              "description": "Neutral, accent, success, warning and danger.",
+              "height": 80
+            },
+            {
+              "id": "tag/closable",
+              "title": "Closable",
+              "description": "Add your own close control as a child.",
+              "height": 80
+            }
+          ],
+          "api": [
+            {
+              "title": "tag(label, tone, sizes) -> Div",
+              "rows": [
+                [
+                  "label",
+                  "impl Into<SharedString>",
+                  "Tag text."
+                ],
+                [
+                  "tone",
+                  "Tone",
+                  "Color family."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "badge",
+          "title": "Badge",
+          "summary": "A count or a status dot attached to something else.",
+          "when": [
+            "Showing how many items need attention."
+          ],
+          "demos": [
+            {
+              "id": "badge/counts",
+              "title": "Counts",
+              "description": "Counts above 99 read 99+.",
+              "height": 70
+            },
+            {
+              "id": "badge/inbox",
+              "title": "Unread",
+              "description": "A count of zero is hidden.",
+              "height": 80
+            },
+            {
+              "id": "badge/dot",
+              "title": "Status dot",
+              "description": "dot draws a small circle in any color.",
+              "height": 140
+            }
+          ],
+          "api": [
+            {
+              "title": "badge(count, tone, sizes) -> Div",
+              "rows": [
+                [
+                  "count",
+                  "usize",
+                  "Hidden when zero."
+                ],
+                [
+                  "tone",
+                  "Tone",
+                  "Fill color."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            },
+            {
+              "title": "dot(tint) -> Div",
+              "rows": [
+                [
+                  "tint",
+                  "Hsla",
+                  "Fill color."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kbd",
+          "title": "Kbd",
+          "summary": "A key cap for shortcuts.",
+          "when": [
+            "Teaching a shortcut next to its action."
+          ],
+          "demos": [
+            {
+              "id": "kbd/basic",
+              "title": "Keys",
+              "description": "Any text.",
+              "height": 70
+            },
+            {
+              "id": "kbd/shortcuts",
+              "title": "Platform shortcuts",
+              "description": "primary_shortcut picks the macOS or the other spelling. The web build counts as other.",
+              "height": 150
+            }
+          ],
+          "api": [
+            {
+              "title": "kbd(keys, sizes) -> Div",
+              "rows": [
+                [
+                  "keys",
+                  "impl Into<SharedString>",
+                  "Text on the cap."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            },
+            {
+              "title": "Shortcut text",
+              "rows": [
+                [
+                  "primary_shortcut(mac, other)",
+                  "Option<SharedString>",
+                  "Formats the keystroke for the current platform."
+                ],
+                [
+                  "shortcut_text(keystroke)",
+                  "SharedString",
+                  "Formats one keystroke."
+                ],
+                [
+                  "action_shortcut(action, focus, window)",
+                  "Option<SharedString>",
+                  "Finds the binding of an action."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tooltip",
+          "title": "Tooltip",
+          "summary": "A short explanation shown on hover.",
+          "when": [
+            "Naming an icon button, or adding detail that does not deserve space."
+          ],
+          "demos": [
+            {
+              "id": "tooltip/basic",
+              "title": "Basic",
+              "description": "Hand it to GPUI's tooltip method.",
+              "height": 120
+            }
+          ],
+          "api": [
+            {
+              "title": "tooltip(text, sizes) -> impl Fn(&mut Window, &mut App) -> AnyView",
+              "rows": [
+                [
+                  "text",
+                  "impl Into<SharedString>",
+                  "Wraps at 260 px."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "summary": "What to show when there is nothing to show.",
+          "when": [
+            "A list or panel has no content yet."
+          ],
+          "demos": [
+            {
+              "id": "empty/basic",
+              "title": "Basic",
+              "description": "An icon and a message.",
+              "height": 140
+            },
+            {
+              "id": "empty/action",
+              "title": "With an action",
+              "description": "Chain a button to offer the next step.",
+              "height": 180
+            }
+          ],
+          "api": [
+            {
+              "title": "empty(message, sizes) -> Div",
+              "rows": [
+                [
+                  "message",
+                  "impl Into<SharedString>",
+                  "One sentence."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Feedback",
+      "pages": [
+        {
+          "id": "alert",
+          "title": "Alert",
+          "summary": "A message that stays in the page until it is dealt with.",
+          "when": [
+            "Something the user should read but that does not block work."
+          ],
+          "demos": [
+            {
+              "id": "alert/tones",
+              "title": "Tones",
+              "description": "The icon follows the tone.",
+              "height": 230
+            },
+            {
+              "id": "alert/description",
+              "title": "With a description",
+              "description": "Put a column inside for a title and detail.",
+              "height": 100
+            },
+            {
+              "id": "alert/closable",
+              "title": "Closable",
+              "description": "Keep the closed flag in your view.",
+              "height": 90
+            }
+          ],
+          "api": [
+            {
+              "title": "alert(tone, sizes) -> Div",
+              "rows": [
+                [
+                  "tone",
+                  "Tone",
+                  "Color and icon."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "progress",
+          "title": "Progress",
+          "summary": "A bar that shows how far an operation has come.",
+          "when": [
+            "The total is known."
+          ],
+          "demos": [
+            {
+              "id": "progress/tones",
+              "title": "Tones",
+              "description": "Pick the tone by meaning.",
+              "height": 110
+            },
+            {
+              "id": "progress/stepper",
+              "title": "Interactive",
+              "description": "The fraction comes from your state.",
+              "height": 110
+            }
+          ],
+          "api": [
+            {
+              "title": "progress(fraction, tone) -> Div",
+              "rows": [
+                [
+                  "fraction",
+                  "f32",
+                  "From 0 to 1, clamped."
+                ],
+                [
+                  "tone",
+                  "Tone",
+                  "Bar color."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spinner",
+          "title": "Spinner",
+          "summary": "A rotating ring for work of unknown length.",
+          "when": [
+            "Waiting on something that usually takes under a few seconds."
+          ],
+          "demos": [
+            {
+              "id": "spinner/sizes",
+              "title": "Sizes",
+              "description": "Any size and color.",
+              "height": 80
+            },
+            {
+              "id": "spinner/loading",
+              "title": "Loading button",
+              "description": "Swap the label while the task runs.",
+              "height": 80
+            }
+          ],
+          "api": [
+            {
+              "title": "spinner(size, tint) -> AnyElement",
+              "rows": [
+                [
+                  "size",
+                  "f32",
+                  "Diameter in pixels."
+                ],
+                [
+                  "tint",
+                  "Hsla",
+                  "Ring color."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "toast",
+          "title": "Toast",
+          "summary": "A brief floating message about something that just happened.",
+          "when": [
+            "Confirming an action without interrupting.",
+            "Offering undo."
+          ],
+          "demos": [
+            {
+              "id": "toast/tones",
+              "title": "Tones and action",
+              "description": "Danger uses the error background.",
+              "height": 220
+            },
+            {
+              "id": "toast/stack",
+              "title": "Show and dismiss",
+              "description": "Your view owns the list and the timer.",
+              "height": 230
+            }
+          ],
+          "api": [
+            {
+              "title": "toast(tone, message, sizes) -> Div",
+              "rows": [
+                [
+                  "tone",
+                  "Tone",
+                  "Icon, and the background for danger."
+                ],
+                [
+                  "message",
+                  "impl Into<SharedString>",
+                  "Message text."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            },
+            {
+              "title": "toast_action(id, label, sizes) -> Stateful<Div>",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "label",
+                  "impl Into<SharedString>",
+                  "Action text."
+                ],
+                [
+                  "sizes",
+                  "Sizes",
+                  "Text size and control scale. Sizes::default() is the 14 px UI."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dialog",
+          "title": "Dialog",
+          "summary": "A modal panel over a dimmed window.",
+          "when": [
+            "A decision is required before going on.",
+            "A short form that does not justify a page."
+          ],
+          "demos": [
+            {
+              "id": "dialog/basic",
+              "title": "Basic",
+              "description": "Render it while your flag is set. Escape, the close button and the overlay all call on_close.",
+              "height": 270
+            },
+            {
+              "id": "dialog/confirm",
+              "title": "Confirm",
+              "description": "A destructive confirmation with an input.",
+              "height": 320
+            }
+          ],
+          "api": [
+            {
+              "title": "dialog(id, panel, on_close, window, cx) -> AnyElement",
+              "rows": [
+                [
+                  "id",
+                  "impl Into<ElementId>",
+                  "Stable id. Required for hover, press and click."
+                ],
+                [
+                  "panel",
+                  "impl IntoElement",
+                  "Usually a dialog_panel."
+                ],
+                [
+                  "on_close",
+                  "Fn(&mut Window, &mut App)",
+                  "Called on Escape or overlay click."
+                ],
+                [
+                  "window, cx",
+                  "",
+                  "Used to take focus when it opens."
+                ]
+              ]
+            },
+            {
+              "title": "Parts",
+              "rows": [
+                [
+                  "dialog_panel(title, sizes, on_close)",
+                  "Stateful<Div>",
+                  "Titled panel with a close button. Chain the body."
+                ],
+                [
+                  "dialog_footer()",
+                  "Div",
+                  "Right aligned button row."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

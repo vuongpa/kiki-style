@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KiKi UI demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--surface); }
+    #note { margin: 0; padding: 20px; font: 13px system-ui, sans-serif; color: var(--mute); }
+  </style>
+</head>
+<body>
+  <p id="note">Loading demo</p>
+  <script type="module">
+    import init, { start, setDark } from "./pkg/kiki_gallery.js";
+
+    const query = new URLSearchParams(location.search);
+    const host = window.parent !== window ? window.parent : null;
+    const note = document.getElementById("note");
+    const base = Number(query.get("h")) || 0;
+    const scrolls = query.get("scroll") === "1";
+    let dark = host?.kikiDark ?? query.get("theme") === "dark";
+
+    const paint = () => (document.documentElement.dataset.theme = dark ? "dark" : "light");
+    paint();
+
+    window.kikiResize = (height) => {
+      if (!frameElement) return;
+      requestAnimationFrame(() => (frameElement.style.height = `${Math.max(base, Math.ceil(height) + 40)}px`));
+    };
+
+    if (host) {
+      let engaged = false;
+      let touch = null;
+      const keeps = () => scrolls && engaged;
+      addEventListener("pointerdown", () => (engaged = true), true);
+      document.documentElement.addEventListener("pointerleave", () => (engaged = false));
+      addEventListener(
+        "wheel",
+        (event) => {
+          if (event.ctrlKey || keeps()) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? host.innerHeight : 1;
+          host.scrollBy(event.deltaX * unit, event.deltaY * unit);
+        },
+        { capture: true, passive: false },
+      );
+      addEventListener("touchstart", (event) => (touch = event.touches[0].screenY), { capture: true, passive: true });
+      addEventListener(
+        "touchmove",
+        (event) => {
+          if (touch === null || keeps()) return;
+          const next = event.touches[0].screenY;
+          host.scrollBy(0, touch - next);
+          touch = next;
+        },
+        { capture: true, passive: true },
+      );
+    }
+
+    async function boot() {
+      if (!navigator.gpu && !document.createElement("canvas").getContext("webgl2")) {
+        note.textContent = "This demo needs a browser with WebGPU or WebGL 2.";
+        return;
+      }
+      const module = await (host?.kikiModule ?? WebAssembly.compileStreaming(fetch("pkg/kiki_gallery_bg.wasm")));
+      const buffers = await (host?.kikiFonts ??
+        Promise.all(
+          ["fonts/IBMPlexSans-Regular.ttf", "fonts/IBMPlexSans-SemiBold.ttf", "fonts/MesloWide105-Regular.ttf"].map(async (url) => (await fetch(url)).arrayBuffer()),
+        ));
+      await init({ module_or_path: module });
+      note.remove();
+      start(buffers.map((buffer) => new Uint8Array(buffer)));
+      window.kikiSetTheme = (next) => {
+        dark = next;
+        paint();
+        setDark(dark);
+      };
+      window.kikiSetTheme(host?.kikiDark ?? dark);
+    }
+
+    boot().catch((error) => {
+      note.textContent = `This demo could not start: ${error.message}`;
+      document.body.prepend(note);
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
