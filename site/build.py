@@ -105,7 +105,7 @@ def main():
     css = run("cargo", "run", "--quiet", "-p", "kiki-style", "--example", "css", capture_output=True, text=True)
     (DIST / "tokens.css").write_text(css.stdout, encoding="utf-8")
     (DIST / "data.json").write_text(json.dumps(data), encoding="utf-8")
-    for name in ("index.html", "demo.html", "app.js", "style.css"):
+    for name in ("index.html", "demo.html", "app.js", "style.css", "logo.svg"):
         shutil.copy(SITE / name, DIST / name)
     fonts = DIST / "fonts"
     licenses = DIST / "licenses"

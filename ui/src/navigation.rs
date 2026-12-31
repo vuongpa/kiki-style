@@ -115,7 +115,7 @@ pub fn tabs<T: Into<SharedString>>(
         .border_b_1()
         .border_color(hsl(current.line))
         .text_size(sizes.text)
-        .text_color(hsl(current.body))
+        .text_color(hsl(current.mute))
         .whitespace_nowrap()
         .children(items)
 }

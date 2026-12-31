@@ -3,4 +3,4 @@ pub mod palette;
 pub mod rules;
 
 pub use color::Color;
-pub use palette::{LIGHT, Palette, Tint, dark};
+pub use palette::{LIGHT, Palette, dark};

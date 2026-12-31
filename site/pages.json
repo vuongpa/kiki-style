@@ -11,8 +11,9 @@
             {
               "title": "How it looks",
               "list": [
-                "Two chrome layers: a flat frame around a white surface.",
-                "Soft borders and tone steps separate areas. Shadows appear only on floating elements.",
+                "Neutral black and white. The accent is black in light and white in dark, and colour is kept for meaning.",
+                "Two chrome layers: a flat frame around a white surface, with a 1px divider between areas.",
+                "Regular icons in the text colour, filled when active. Shadows appear only on floating elements.",
                 "Every clickable element has its own rest, hover, press, selected and disabled state.",
                 "One 14 px interface size, 13 px for reading surfaces, 12 px for code."
               ]
@@ -100,7 +101,7 @@
             {
               "id": "tokens/dark",
               "title": "Dark palette",
-              "description": "dark(), derived from DARK_TINT by fixed ratios.",
+              "description": "dark(), the neutral dark palette with a white accent.",
               "height": 370
             },
             {

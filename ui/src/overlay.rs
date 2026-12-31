@@ -98,11 +98,12 @@ pub fn dialog(
                 .occlude()
                 .track_focus(&focus)
                 .flex()
-                .items_center()
+                .items_start()
                 .justify_center()
                 .w(viewport.width)
                 .h(viewport.height)
                 .p(px(rules::spacing::XL))
+                .pt((viewport.height * 0.1).min(px(rules::size::DIALOG_TOP)))
                 .bg(hsla(0., 0., 0., 0.4))
                 .on_click(move |_, window, cx| on_close(window, cx))
                 .on_key_down(move |event, window, cx| {
@@ -150,13 +151,13 @@ pub fn dialog_panel(
                 .gap(px(rules::spacing::MD))
                 .child(
                     div()
-                        .text_size(sizes.text + px(3.))
-                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_size(sizes.text + px(1.))
+                        .font_weight(FontWeight::MEDIUM)
                         .child(title.into()),
                 )
                 .child(
                     icon_button("kiki-dialog-close", ButtonKind::Secondary, sizes)
-                        .child(icon("close", size::ICON, hsl(style().mute)))
+                        .child(icon("close", size::ICON, hsl(style().ink)))
                         .on_click(move |_, window, cx| on_close(window, cx)),
                 ),
         )

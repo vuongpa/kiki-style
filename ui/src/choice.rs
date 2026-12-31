@@ -96,7 +96,7 @@ pub fn switch(id: impl Into<ElementId>, on: bool) -> Stateful<Div> {
         (
             current.accent,
             current.accent_hover,
-            current.accent.mix(current.ink, 0.28),
+            current.accent.mix(current.on_accent, 0.24),
             current.on_accent,
         )
     } else {

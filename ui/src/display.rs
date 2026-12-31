@@ -128,6 +128,6 @@ pub fn empty(message: impl Into<SharedString>, sizes: Sizes) -> Div {
         .w_full()
         .text_size(sizes.text)
         .text_color(hsl(style().mute))
-        .child(icon("inbox", 32., hsl(style().check)))
+        .child(icon("inbox", 32., hsl(style().mute)))
         .child(message.into())
 }

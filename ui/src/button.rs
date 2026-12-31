@@ -9,7 +9,6 @@ use gpui::StatefulInteractiveElement;
 use gpui::Styled;
 use gpui::div;
 use gpui::px;
-use kiki_style::Color;
 use kiki_style::rules;
 
 use crate::sizes::Sizes;
@@ -23,7 +22,7 @@ pub enum ButtonKind {
     Danger,
 }
 
-const ACCENT_PRESS_MIX: f32 = 0.14;
+const ACCENT_PRESS_MIX: f32 = 0.24;
 
 fn danger_hover() -> Hsla {
     let current = style();
@@ -36,7 +35,7 @@ fn danger_press() -> Hsla {
 }
 
 fn primary_press() -> Hsla {
-    hsl(style().accent.mix(Color::BLACK, ACCENT_PRESS_MIX))
+    hsl(style().accent.mix(style().on_accent, ACCENT_PRESS_MIX))
 }
 
 pub fn button(id: impl Into<ElementId>, kind: ButtonKind, sizes: Sizes) -> Stateful<Div> {
@@ -145,8 +144,9 @@ pub fn link(
         .flex_none()
         .text_color(hsl(style().accent))
         .text_size(sizes.text)
+        .underline()
         .cursor_pointer()
-        .hover(|el| el.underline().text_color(hsl(style().accent_hover)))
+        .hover(|el| el.text_color(hsl(style().accent_hover)))
         .child(label.into())
 }
 

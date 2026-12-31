@@ -145,6 +145,7 @@ pub fn toast_action(
         .rounded(px(rules::radius::CHECKBOX))
         .text_size(sizes.text)
         .text_color(tint)
+        .underline()
         .cursor_pointer()
         .hover(move |el| el.bg(tint.opacity(0.16)))
         .active(move |el| el.bg(tint.opacity(0.28)))

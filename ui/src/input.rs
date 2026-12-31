@@ -106,7 +106,7 @@ pub fn text_input(
                 )
                 .size(px(20.))
                 .mr(px(-4.))
-                .child(icon("close", 14., hsl(current.mute)))
+                .child(icon("close", 14., hsl(current.ink)))
                 .on_click(move |_, window, cx| {
                     cleared.update(cx, |input, cx| {
                         input.clean(window, cx);

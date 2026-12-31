@@ -33,6 +33,7 @@ pub mod size {
     pub const CHECK: f32 = 18.0;
     pub const CHECK_BORDER: f32 = 1.5;
     pub const TAB_BAR: f32 = 3.0;
+    pub const DIALOG_TOP: f32 = 72.0;
 }
 
 pub const SECTION_LABEL_TRACKING: f32 = 0.06;
@@ -40,12 +41,23 @@ pub const DISABLED_OPACITY: f32 = 0.45;
 pub const ACCENT_BAR: f32 = 2.0;
 pub const FOCUS_BORDER: f32 = 1.5;
 
+const NEAR_BLACK_LUMINANCE: f32 = 0.03;
+
+fn shade(accent: Color, amount: f32) -> Color {
+    let toward = if accent.luminance() < NEAR_BLACK_LUMINANCE {
+        Color::WHITE
+    } else {
+        Color::BLACK
+    };
+    accent.mix(toward, amount)
+}
+
 pub fn accent_hover(accent: Color) -> Color {
-    accent.mix(Color::BLACK, 0.19)
+    shade(accent, 0.19)
 }
 
 pub fn accent_press(accent: Color) -> Color {
-    accent.mix(Color::BLACK, 0.28)
+    shade(accent, 0.28)
 }
 
 pub fn accent_hover_dark(accent: Color) -> Color {
@@ -75,6 +87,13 @@ mod tests {
         let press = accent_press(accent);
         assert!(hover.luminance() < accent.luminance());
         assert!(press.luminance() < hover.luminance());
+    }
+
+    #[test]
+    fn near_black_accent_states_get_lighter_in_order() {
+        let accent = Color(0x1f1f23);
+        assert!(accent_hover(accent).luminance() > accent.luminance());
+        assert!(accent_press(accent).luminance() > accent_hover(accent).luminance());
     }
 
     #[test]
